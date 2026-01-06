@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Mejores Semillas Minecraft 1.21</title>
+
+    <!-- Fuente estilo Minecraft -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --mc-green: #5c9e3f;
+            --mc-dark-green: #2e5a1c;
+            --mc-dirt: #3d2923;
+            --mc-stone: #3c3c3c;
+            --mc-gold: #ffd966;
+            --mc-diamond: #6affff;
+            --mc-grass-top: #79c05a;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(var(--mc-dark-green), #1a3610);
+            font-family: 'Press Start 2P', cursive;
+            color: #f5f5f5;
+            line-height: 1.2;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url("https://www.minecraft.net/content/dam/games/minecraft/key-art/Tricky-Trials_KeyArt_16x9.jpg");
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 8px solid #2b2b2b;
+        }
+
+        header h1 {
+            font-size: clamp(16px, 5vw, 28px);
+            color: #9fff6a;
+            text-shadow: 4px 4px #000;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 10px;
+            max-width: 800px;
+            margin: 25px auto 0;
+            line-height: 1.8;
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            border: 2px solid #000;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 14px;
+            color: var(--mc-gold);
+            margin-bottom: 30px;
+            text-shadow: 2px 2px #000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--mc-stone);
+            border: 4px solid #1f1f1f;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--mc-gold);
+        }
+
+        .card h3 {
+            font-size: 11px;
+            color: #9fff6a;
+            margin: 0 0 15px 0;
+            height: 30px;
+        }
+
+        .card p {
+            font-size: 9px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .seed-container {
+            background: #1f1f1f;
+            padding: 12px;
+            border: 2px solid #000;
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .seed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .seed-label {
+            font-size: 7px;
+            color: #888;
+        }
+
+        .copy-btn {
+            background: #444;
+            border: 2px solid #000;
+            color: var(--mc-gold);
+            font-family: inherit;
+            font-size: 8px;
+            padding: 4px 8px;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .copy-btn:hover {
+            background: var(--mc-green);
+            color: white;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.9);
+        }
+
+        .seed-value {
+            font-size: 10px;
+            color: var(--mc-gold);
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .best {
+            color: var(--mc-diamond);
+            font-size: 8px;
+            margin-top: 10px;
+            display: block;
+            border-top: 2px solid #4a4a4a;
+            padding-top: 10px;
+        }
+
+        .tips {
+            background: #2b2b2b;
+            border: 4px dashed #5a5a5a;
+            padding: 25px;
+            font-size: 10px;
+            line-height: 2;
+            margin-top: 50px;
+        }
+
+        .tips b {
+            color: var(--mc-gold);
+            font-size: 12px;
+        }
+
+        footer {
+            background: #1b1b1b;
+            padding: 30px;
+            text-align: center;
+            font-size: 8px;
+            color: #777;
+            border-top: 6px solid #000;
+            margin-top: 60px;
+        }
+
+        /* Notificación Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 200px;
+            background-color: var(--mc-green);
+            color: #fff;
+            text-align: center;
+            border: 4px solid #000;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 10px;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 40px 10px; }
+            .grid { grid-template-columns: 1fr; }
+            .card h3 { height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌍 LAS MEJORES SEMILLAS MINECRAFT 1.21</h1>
+    <p>
+        ¡Prepárate para la actualización <b>Tricky Trials</b>! Haz clic en el botón de copiar para llevarte la semilla directamente a tu juego.
+    </p>
+</header>
+
+<section>
+    <h2>💻 Top 5 Semillas Java Edition</h2>
+    <div class="grid">
+        <!-- Java Seeds -->
+        <div class="card">
+            <div>
+                <h3>🌸 Valle de los Cerezos</h3>
+                <p>Un bioma de Cherry Grove masivo rodeando un lago circular perfecto.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('1691256543523180978')">COPIAR</button>
+                </div>
+                <span class="seed-value">1691256543523180978</span>
+                <span class="best">⭐ Ideal para constructores</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>🏰 Mansión en la Isla</h3>
+                <p>Una rara mansión generada en una isla solitaria en medio del océano.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('2607383431350614534')">COPIAR</button>
+                </div>
+                <span class="seed-value">2607383431350614534</span>
+                <span class="best">⭐ Base privada de lujo</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>🕳️ Cráter Trial Chamber</h3>
+                <p>Cráter épico con una aldea y una cámara de pruebas expuesta.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('4119643194091410118')">COPIAR</button>
+                </div>
+                <span class="seed-value">4119643194091410118</span>
+                <span class="best">⭐ Acción 1.21 instantánea</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>🐼 Templo de Bambú</h3>
+                <p>Templo de la jungla oculto entre densos bosques de bambú y pandas.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('-4153063955620245084')">COPIAR</button>
+                </div>
+                <span class="seed-value">-4153063955620245084</span>
+                <span class="best">⭐ Recursos de madera raros</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>🏝️ Reto Hardcore</h3>
+                <p>Sobrevive en tres islas diminutas con un único árbol disponible.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('3351604303681423871')">COPIAR</button>
+                </div>
+                <span class="seed-value">3351604303681423871</span>
+                <span class="best">⭐ Solo para expertos</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>📱 Top 5 Semillas Bedrock Edition</h2>
+    <div class="grid">
+        <!-- Bedrock Seeds -->
+        <div class="card">
+            <div>
+                <h3>⚔️ Aldea sobre Stronghold</h3>
+                <p>El portal al End se encuentra exactamente bajo el pozo de la aldea.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('22062004365979069')">COPIAR</button>
+                </div>
+                <span class="seed-value">22062004365979069</span>
+                <span class="best">⭐ Speedrun garantizado</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>🌿 Mega Cueva Lush</h3>
+                <p>Explora kilómetros de cuevas exuberantes llenas de vida bajo el spawn.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('8211905953250223565')">COPIAR</button>
+                </div>
+                <span class="seed-value">8211905953250223565</span>
+                <span class="best">⭐ Belleza subterránea</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>🏜️ Oasis Oculto</h3>
+                <p>Un paraíso de jungla en medio de un desierto infinito.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('5116017256247650391')">COPIAR</button>
+                </div>
+                <span class="seed-value">5116017256247650391</span>
+                <span class="best">⭐ Contraste único</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>❄️ Hielo y Sombras</h3>
+                <p>Picos de hielo que ocultan una Ancient City justo debajo.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('-4570092134799273923')">COPIAR</button>
+                </div>
+                <span class="seed-value">-4570092134799273923</span>
+                <span class="best">⭐ Botín de alto riesgo</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <h3>🍄 Paraíso Micelio</h3>
+                <p>Isla de setas gigante conectada a un barco naufragado.</p>
+            </div>
+            <div class="seed-container">
+                <div class="seed-header">
+                    <span class="seed-label">SEMILLA:</span>
+                    <button class="copy-btn" onclick="copySeed('1948144065')">COPIAR</button>
+                </div>
+                <span class="seed-value">1948144065</span>
+                <span class="best">⭐ Zona sin monstruos</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tips">
+    💡 <b>CONSEJOS MINEROS:</b><br><br>
+    ▪ Haz clic en "COPIAR" y pega el número en la configuración de tu nuevo mundo.<br>
+    ▪ Recuerda que la paridad de semillas afecta al terreno, pero no siempre a las estructuras.<br>
+    ▪ ¡Equípate bien antes de entrar a las nuevas Trial Chambers!<br><br>
+    ¿Cuál de estos mundos será tu próximo hogar?
+</section>
+
+<footer>
+    ⛏️ Creado para la comunidad de Minecraft • Versión 1.21 • Tricky Trials
+</footer>
+
+<div id="toast">¡Semilla copiada! ⛏️</div>
+
+<script>
+    function copySeed(text) {
+        // Fallback for document.execCommand if navigator.clipboard is blocked
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand('copy');
+            showToast();
+        } catch (err) {
+            console.error('Error al copiar', err);
+        }
+        document.body.removeChild(textArea);
+    }
+
+    function showToast() {
+        const toast = document.getElementById("toast");
+        toast.className = "show";
+        setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+    }
+</script>
+
+</body>
+</html>
